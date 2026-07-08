@@ -7,19 +7,29 @@ type Producto = {
   nombre: string;
   marca: string;
   descripcion: string;
-  precio: number;
+  presupuesto: string;
   necesidades: string[];
 };
 
+const presupuestoLabel: Record<string, string> = {
+  ECONOMICO: "Gama Baja",
+  MEDIO: "Gama media",
+  PREMIUM: "Gama alta",
+};
 export default function Home() {
   const [productos, setProductos] = useState<Producto[]>([]);
   const [filtro, setFiltro] = useState<string | null>(null);
+  const [filtroPresupuesto, setFiltroPresupuesto] = useState<string | null>(
+    null,
+  );
   const necesidades = [
     "ACNE",
     "RESEQUEDAD",
     "MANCHAS",
     "TEXTURA",
     "SENSIBILIDAD",
+    "ANTIEDAD",
+    "GRASA",
   ];
   useEffect(() => {
     async function cargar() {
@@ -60,7 +70,11 @@ export default function Home() {
         ))}
       </div>
       {productos
-        .filter((p) => filtro === null || p.necesidades.includes(filtro))
+        .filter(
+          (p) =>
+            (filtro === null || p.necesidades.includes(filtro)) &&
+            (filtroPresupuesto === null || p.presupuesto === filtroPresupuesto),
+        )
         .map((p) => (
           <div
             key={p.id}
@@ -80,8 +94,8 @@ export default function Home() {
                   </span>
                 ))}
               </div>
-              <span className="font-mono font-bold text-pink-600">
-                {p.precio} ₽
+              <span className="text-xs font-bold px-3 py-1 rounded-full bg-pink-100 text-pink-700">
+                {presupuestoLabel[p.presupuesto]}
               </span>
             </div>
           </div>

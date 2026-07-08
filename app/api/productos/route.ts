@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       nombre: body.nombre,
       marca: body.marca,
       descripcion: body.descripcion,
-      precio: body.precio,
+      presupuesto: body.presupuesto,
       necesidades: body.necesidades,
     },
   });

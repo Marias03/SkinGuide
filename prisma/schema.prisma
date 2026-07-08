@@ -17,6 +17,14 @@ enum Necesidad {
   MANCHAS
   TEXTURA
   SENSIBILIDAD
+  ANTIEDAD
+  GRASA
+}
+
+enum Presupuesto {
+  ECONOMICO
+  MEDIO
+  PREMIUM
 }
 
 model Producto {
@@ -24,7 +32,8 @@ model Producto {
   nombre      String
   marca       String
   descripcion String
-  precio      Int
+  presupuesto Presupuesto
   necesidades Necesidad[]
   createdAt   DateTime    @default(now())
 }
+
