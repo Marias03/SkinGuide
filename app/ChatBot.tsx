@@ -11,7 +11,7 @@ type Mensaje = {
 
 export default function ChatBot() {
   const t = useTranslations("chat");
-  const Locale = useLocale();
+  const locale = useLocale();
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([
     {
@@ -33,7 +33,7 @@ export default function ChatBot() {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mensaje: miMensaje, Locale }),
+      body: JSON.stringify({ mensaje: miMensaje, locale, historial: mensajes }),
     });
     const data = await res.json();
 

@@ -2,8 +2,14 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
-  const { mensaje, Locale } = await request.json();
+  const { mensaje, locale, historial } = await request.json();
 
+  const historialLLM = (historial ?? []).map(
+    (m: { rol: string; texto: string }) => ({
+      role: m.rol === "bot" ? "assistant" : "user",
+      content: m.texto,
+    }),
+  );
   const productos = await prisma.producto.findMany();
 
   const catalogo = productos
@@ -25,7 +31,7 @@ Reglas:
 4. Termina SIEMPRE preguntando si necesita algo más: otra necesidad, otra gama, o detalles de algún producto.
 5. Responde solo sobre skincare y el catálogo; si preguntan otra cosa, redirige amablemente.
 6. Nunca inventes productos fuera del catálogo.
-7. Responde SIEMPRE en ${Locale === "en" ? "inglés" : "español"}, con tono amable.
+7. Responde SIEMPRE en ${locale === "en" ? "inglés" : "español"}, con tono amable.
 8. No menciones precios en dinero — el catálogo solo maneja gamas (baja/media/alta).`;
 
   const res = await fetch(
@@ -39,6 +45,7 @@ Reglas:
       body: JSON.stringify({
         messages: [
           { role: "system", content: systemPrompt },
+          ...historialLLM,
           { role: "user", content: mensaje },
         ],
         max_tokens: 800,
