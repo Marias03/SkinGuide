@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import ChatBot from "./ChatBot";
 
 type Producto = {
   id: number;
@@ -100,6 +101,7 @@ export default function Home() {
             </div>
           </div>
         ))}
+      <ChatBot />
     </main>
   );
 }
