@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { useTranslations, useLocale } from "next-intl";
 
 type Mensaje = {
   rol: "user" | "bot";
@@ -9,12 +10,13 @@ type Mensaje = {
 };
 
 export default function ChatBot() {
+  const t = useTranslations("chat");
+  const Locale = useLocale();
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([
     {
       rol: "bot",
-      texto:
-        "¡Hola! 🌸 Cuéntame tu tipo de piel, tus necesidades y tu presupuesto, y te recomiendo productos.",
+      texto: t("saludo"),
     },
   ]);
   const [input, setInput] = useState("");
@@ -31,7 +33,7 @@ export default function ChatBot() {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mensaje: miMensaje }),
+      body: JSON.stringify({ mensaje: miMensaje, Locale }),
     });
     const data = await res.json();
 
@@ -53,7 +55,7 @@ export default function ChatBot() {
       {abierto && (
         <div className="fixed bottom-24 right-6 w-96 h-[32rem] bg-white rounded-2xl border border-pink-200 shadow-xl flex flex-col overflow-hidden z-50">
           <div className="bg-pink-500 text-white px-4 py-3 font-bold">
-            SkinBot 🧴
+            {t("titulo")}
           </div>
 
           <div className="flex-1 overflow-y-auto p-3 space-y-2">
@@ -76,9 +78,7 @@ export default function ChatBot() {
               </div>
             ))}
             {cargando && (
-              <div className="text-pink-400 text-sm">
-                SkinBot está pensando... 💭
-              </div>
+              <div className="text-pink-400 text-sm">{t("pensando")}</div>
             )}
           </div>
 
@@ -87,7 +87,7 @@ export default function ChatBot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && enviar()}
-              placeholder="Escribe aquí..."
+              placeholder={t("placeholder")}
               className="flex-1 px-3 py-2 rounded-full border border-pink-200 text-sm text-pink-900 outline-none focus:border-pink-400"
             />
             <button

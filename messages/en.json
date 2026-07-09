@@ -1,0 +1,28 @@
+{
+  "titulo": "SkinGuide",
+  "subtitulo": "Your skin, your guide",
+  "filtros": {
+    "todos": "All",
+    "cualquierPrecio": "Any price"
+  },
+  "necesidades": {
+    "ACNE": "Acne",
+    "RESEQUEDAD": "Dryness",
+    "MANCHAS": "Dark spots",
+    "TEXTURA": "Texture",
+    "SENSIBILIDAD": "Sensitivity",
+    "ANTIEDAD": "Anti-aging",
+    "GRASA": "Oily skin"
+  },
+  "presupuesto": {
+    "ECONOMICO": "Budget",
+    "MEDIO": "Mid-range",
+    "PREMIUM": "High-end"
+  },
+  "chat": {
+    "titulo": "SkinBot 🧴",
+    "saludo": "Hi! 🌸 Tell me your skin type, needs and budget, and I'll recommend products.",
+    "placeholder": "Type here...",
+    "pensando": "SkinBot is thinking... 💭"
+  }
+}

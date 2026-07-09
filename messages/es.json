@@ -1,0 +1,28 @@
+{
+  "titulo": "SkinGuide",
+  "subtitulo": "Tu piel, tu guía",
+  "filtros": {
+    "todos": "Todos",
+    "cualquierPrecio": "Cualquier precio"
+  },
+  "necesidades": {
+    "ACNE": "Acné",
+    "RESEQUEDAD": "Resequedad",
+    "MANCHAS": "Manchas",
+    "TEXTURA": "Textura",
+    "SENSIBILIDAD": "Sensibilidad",
+    "ANTIEDAD": "Antiedad",
+    "GRASA": "Grasa"
+  },
+  "presupuesto": {
+    "ECONOMICO": "Gama baja",
+    "MEDIO": "Gama media",
+    "PREMIUM": "Gama alta"
+  },
+  "chat": {
+    "titulo": "SkinBot 🧴",
+    "saludo": "¡Hola! 🌸 Cuéntame tu tipo de piel, tus necesidades y tu presupuesto, y te recomiendo productos.",
+    "placeholder": "Escribe aquí...",
+    "pensando": "SkinBot está pensando... 💭"
+  }
+}

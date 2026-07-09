@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
-  const { mensaje } = await request.json();
+  const { mensaje, Locale } = await request.json();
 
   const productos = await prisma.producto.findMany();
 
@@ -25,8 +25,8 @@ Reglas:
 4. Termina SIEMPRE preguntando si necesita algo más: otra necesidad, otra gama, o detalles de algún producto.
 5. Responde solo sobre skincare y el catálogo; si preguntan otra cosa, redirige amablemente.
 6. Nunca inventes productos fuera del catálogo.
-7. Responde en español con tono amable.
-8. No menciones precios en dinero — el catálogo solo maneja gamas (baja/media/alta).;`;
+7. Responde SIEMPRE en ${Locale === "en" ? "inglés" : "español"}, con tono amable.
+8. No menciones precios en dinero — el catálogo solo maneja gamas (baja/media/alta).`;
 
   const res = await fetch(
     `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/meta/llama-3.1-8b-instruct`,
