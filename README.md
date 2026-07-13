@@ -42,7 +42,7 @@ Users browse a curated catalog of 65+ international skincare products, filter by
 npm install
 
 # 2. Start PostgreSQL in Docker
-docker run --name skindb -e POSTGRES_PASSWORD=skinpass123 \
+docker run --name skindb -e POSTGRES_PASSWORD= \
   -e POSTGRES_DB=skinguide -p 5432:5432 -d postgres:16
 
 # 3. Set up environment variables (see .env.example)
